@@ -1,0 +1,139 @@
+\section{Marco Teórico}
+
+\subsection{Índice de reducción sonora}
+
+El índice de reducción sonora $R$ de una pared refleja la relación entre la potencia 
+incidente sobre la superficie $W_i$ y la potencia transmitida $W_t$:
+
+\begin{equation}
+  R = 10\log_{10}\!\left(\frac{W_i}{W_t}\right)
+  \label{eq:R_def}
+\end{equation}
+
+Para un muro simple con sonido de incidencia aleatoria, Savioli \cite{savioli1992} 
+propone la siguiente expresión, que incorpora empíricamente las pérdidas por incidencia 
+aleatoria del campo sonoro, las irregularidades constructivas reales y la caída de la 
+insonoridad característica de los materiales:
+
+\begin{equation}
+  R(f) = 20\log_{10}\!\left(\frac{M \cdot \pi f}{\rho_0 \, c}\right) - 12 - R_0 
+  \,\text{[dB]}
+  \label{eq:savioli_completa}
+\end{equation}
+
+donde $M$ [kg/m$^2$] es la densidad superficial del muro, $f$ [Hz] la frecuencia bajo 
+análisis, $\rho_0 = 1{,}18$\,kg/m$^3$ la densidad del aire, $c = 343$\,m/s la 
+velocidad del sonido en el aire, y $R_0$ una penalización adicional que vale $5$\,dB 
+para materiales sonoros o no amortiguados como son los ladrillos cerámicos huecos, bloques de cemento u hormigón. Mientras que vale $0$\,dB para materiales no sonoros o amortiguados como son los ladrillos macizos de todos los tipos.
+
+Sustituyendo los valores de $\pi$, $\rho_0$ y $c$, la expresión se simplifica a:
+
+\begin{equation}
+  R(f) = 20\log_{10}(M \cdot f) - 54{,}2 - R_0 \,\text{[dB]}
+  \label{eq:savioli_simple}
+\end{equation}
+
+El aislamiento crece 6\,dB por duplicación de frecuencia o de espesor.
+\subsection{Muro doble con cámara de aire}
+
+Los muros dobles separados por una cámara de aire de espesor $d$ [m] se comportan 
+como dos masas unidas por un resorte acústico. La frecuencia de resonancia del sistema 
+masa-aire-masa $f_0$ se estima como \cite{savioli1992}:
+
+\begin{equation}
+  f_0 = 60\sqrt{\frac{1}{d}\left(\frac{1}{m_1} + \frac{1}{m_2}\right)}
+  \label{eq:f0}
+\end{equation}
+
+donde $m_1$ y $m_2$ [kg/m$^2$] son las densidades superficiales de cada hoja. Por 
+debajo de $f_0$ el sistema se comporta como un muro simple de masa total $m_1 + m_2$. 
+Por encima de $f_0$, Savioli establece un crecimiento de 8\,dB por octava, valor que 
+según el autor se adecua mejor al comportamiento real que el valor teórico de 
+18\,dB/oct. Para obtener la curva completa de $R(f)$, se calcula el aislamiento en 
+$f_0$ con la Ecuación~\ref{eq:savioli_simple} tratando el conjunto como muro simple 
+de masa $m_1 + m_2$ (material no sonoro), y se interpola logarítmicamente hacia las 
+frecuencias superiores con la pendiente indicada.
+
+Se recomienda rellenar la cámara de aire con material poroso absorbente, como lana 
+de vidrio o lana de roca, para atenuar las ondas estacionarias internas que debilitan 
+el aislamiento global, aunque el método de Savioli no contabiliza explícitamente este 
+aporte adicional.
+
+\subsection{Frecuencia de coincidencia}
+
+La frecuencia de coincidencia $f_c$ es aquella a la que las ondas de flexión de la 
+hoja se acoplan con las ondas sonoras incidentes, produciendo una caída pronunciada 
+en el aislamiento. Se estima como \cite{savioli1992}:
+
+\begin{equation}
+  f_c = \frac{c^2}{2\pi\, t}\sqrt{\frac{12\,\rho}{E}(1-\mu^2)}
+  \label{eq:fc}
+\end{equation}
+
+donde $t$ [m] es el espesor de la hoja, $\rho$ [kg/m$^3$] su densidad volumétrica, 
+$E$ [Pa] el módulo de elasticidad y $\mu$ el coeficiente de Poisson. En el diseño 
+se busca que $f_c$ quede fuera del rango de interés, o bien que las dos hojas del 
+muro doble presenten frecuencias de coincidencia distintas para evitar el debilitamiento 
+simultáneo del aislamiento.
+
+\subsection{Nivel sonoro en el recinto receptor}
+
+El nivel de presión sonora en el dormitorio $L_2$ se calcula a partir del nivel 
+exterior $L_1$, el índice de reducción sonora del muro $R$ y las propiedades acústicas 
+del recinto receptor, de acuerdo con la norma ISO~140-4 \cite{iso1404}:
+
+\begin{equation}
+  L_2(f) = L_1(f) - R(f) + 10\log_{10}\!\left(\frac{S}{A(f)}\right)
+  \label{eq:L2}
+\end{equation}
+
+donde $S$ [m$^2$] es el área de la fachada expuesta y $A(f)$ [m$^2$] el área de 
+absorción equivalente del dormitorio, calculada mediante la fórmula de Sabine 
+\cite{sabine1922}:
+
+\begin{equation}
+  A(f) = \frac{0{,}161\,V}{T(f)}
+  \label{eq:sabine}
+\end{equation}
+
+siendo $V$ [m$^3$] el volumen del dormitorio y $T(f)$ [s] el tiempo de reverberación 
+por banda. 
+
+\subsection{Ruido de fondo del recinto receptor}
+
+El nivel resultante en el dormitorio no puede ser inferior al ruido de fondo propio 
+del recinto, generado por fuentes no relacionadas con el tránsito exterior. Para 
+caracterizarlo en función del uso, se adopta la curva NC-30 definida en la norma 
+ANSI/ASA~S12.2 \cite{ansi_asa_s122} y recomendada por la norma IRAM~4044 \cite{iram4044} para dormitorios 
+residenciales. Los valores por banda de octava se interpolaron a tercios de octava 
+distribuyendo la energía de cada banda en sus tres tercios, y se convirtieron a dBA 
+aplicando la ponderación A según IEC~61672-1. El nivel global resultante es de 
+aproximadamente 40\,dBA.
+
+El nivel total en el dormitorio se obtiene como la suma energética del nivel transmitido 
+por tránsito y el piso de ruido de fondo:
+
+\begin{equation}
+  L_{2,\text{total}}(f) = 10\log_{10}\!\left(10^{L_2(f)/10} + 
+  10^{L_{\text{NC-30}}(f)/10}\right)
+  \label{eq:L2total}
+\end{equation}
+
+\subsection{Índice ponderado \texorpdfstring{$R_w$}{Rw}}
+
+El índice ponderado $R_w$ resume el comportamiento espectral del muro en un único 
+número, mediante el procedimiento de ajuste de curva de referencia definido en la 
+norma ISO~717-1 \cite{iso7171}. La curva de referencia se desplaza en pasos de 
+1\,dB hasta que la suma de desviaciones desfavorables no supere 32\,dB en tercios 
+de octava. El valor de la curva a 500\,Hz en la posición de ajuste final corresponde 
+al $R_w$.
+
+\subsection{Software de simulación AFMG SoundFlow}
+
+AFMG SoundFlow es un software de simulación para el análisis de la absorción, 
+reflexión y transmisión del sonido a través de estructuras multicapa \cite{soundflow}. 
+El motor de cálculo implementa la teoría de los absorbentes acústicos según Mechel 
+y otros autores, e incluye un algoritmo de cálculo según la norma ISO~12354 
+\cite{iso123543}. No obstante, el programa no contempla la transmisión por flancos 
+ni las vinculaciones mecánicas entre capas, por lo que sus predicciones tienden a 
+sobreestimar el aislamiento real en obra.
