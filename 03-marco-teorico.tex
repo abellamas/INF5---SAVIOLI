@@ -93,17 +93,15 @@ por banda.
 
 \subsection{Ruido resultante en el recinto receptor}
 
-El nivel resultante en el dormitorio no puede ser inferior al ruido de fondo propio 
-del recinto, generado por fuentes no relacionadas con el tránsito exterior. Para 
-caracterizarlo en función del uso, se adopta la curva NC-30 definida en la norma 
-ANSI/ASA~S12.2 \cite{ansi_asa_s122} y recomendada por la norma IRAM~4044 \cite{iram4044} para dormitorios 
-residenciales. Los valores por banda de octava se interpolaron a tercios de octava 
-distribuyendo la energía de cada banda en sus tres tercios, y se convirtieron a dBA 
-aplicando la ponderación A según IEC~61672-1. El nivel global resultante es de 
-aproximadamente 40\,dBA.
+El nivel resultante en un recinto receptor no puede ser inferior al ruido de fondo
+propio del ambiente, generado por fuentes no relacionadas con la fuente exterior
+bajo estudio. Este piso de ruido de fondo suele caracterizarse mediante curvas
+normalizadas (p.\,ej. las familias NC o NR) definidas según el uso del recinto,
+típicamente reportadas en bandas de octava y ponderadas en A para expresarlas en
+la misma escala que el resto del análisis.
 
-El nivel total en el dormitorio se obtiene como la suma energética del nivel transmitido 
-por tránsito y el piso de ruido de fondo:
+El nivel total percibido en el receptor se obtiene como la suma energética del
+nivel transmitido desde el exterior y dicho piso de ruido de fondo:
 
 \begin{equation}
   L_{2,\text{total}}(f) = 10\log_{10}\!\left(10^{L_2(f)/10} + 
@@ -131,11 +129,9 @@ $C_{tr}$). Ambos espectros están normalizados a un nivel global de 0\,dB dentro
 su rango de definición. Para el rango de análisis extendido de 50 a 5\,000\,Hz
 utilizado en este trabajo, se emplean los valores del Anexo B de la misma norma, que
 amplían ambos espectros por debajo de 100\,Hz y por encima de 3\,150\,Hz respecto
-del rango estándar de 16 bandas.
-
-El Espectro N.\textsuperscript{o}~2 se adopta como referencia de la forma espectral
-esperada para una fuente de tránsito vehicular urbano, dado que la norma lo define
-específicamente con ese propósito.
+del rango estándar de 16 bandas. El Espectro N.\textsuperscript{o}~2 representa,
+según la norma, la forma espectral típica de una fuente de tránsito vehicular
+urbano.
 
 \subsection{Software de simulación AFMG SoundFlow}
 
