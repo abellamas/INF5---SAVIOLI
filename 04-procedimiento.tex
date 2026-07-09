@@ -2,133 +2,168 @@
 
 \subsection{Criterio de diseño: selección del escenario horario}
 
-La Ley N.\textsuperscript{o}~1540 y su Decreto Reglamentario 740/07 \cite{ley1540,decreto740}
-establecen límites máximos de inmisión distintos para el período diurno y el
-nocturno, tanto para el nivel exterior de tránsito (según el Mapa de Ruido de la
-Ciudad de Buenos Aires \cite{maparuido}) como para el nivel máximo admisible en el
-interior de una vivienda. Un error metodológico frecuente consiste en comparar el
-nivel exterior de un período horario con el límite de inmisión interior del otro
-(por ejemplo, contrastar el tránsito diurno, más elevado, contra el límite
-nocturno, más estricto), lo que sobreestima artificialmente la atenuación
-requerida. Para evitarlo, se compararon los niveles exterior e interior
-correspondientes a un mismo período, y se adoptó como criterio de diseño el
-escenario que resultó más exigente:
+La Ley N.\textsuperscript{o}~1540 establece límites máximos para el período diurno y el nocturno, tanto para el nivel exterior de tránsito (según el Mapa de Ruido de la Ciudad de Buenos Aires \cite{maparuido}) como para el nivel máximo admisible en el interior de una vivienda. Para el caso de estudio en Av. Del Libertador y Juramento se tienen los reportes en la Figura \ref{fig:mapa_ruido_caba}.
 
-\begin{center}
-\begin{tabular}{lccc}
-\hline
-Período & $L_{1}$ exterior [dBA] & $L_{2}$ interior máx. [dBA] & Atenuación requerida [dB] \\
-\hline
-Diurno & 80 & 50 & 30 \\
-Nocturno & 75 & 40 & 35 \\
-\hline
-\end{tabular}
-\end{center}
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.49\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{Figures/libertador_diurno.png}
+        \caption{}
+        \label{fig:ruido_diurno}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.49\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{Figures/libertador_nocturno.png}
+        \caption{}
+        \label{fig:ruido_nocturno}
+    \end{subfigure}
 
-El período nocturno resultó el caso más desfavorable y fue el adoptado para el
-diseño del paramento.
+    \caption{Niveles de ruido exterior según mapa de ruido de la CABA. a) Periodo diurno b) Periodo nocturno.}
+    \label{fig:mapa_ruido_caba}
+\end{figure}
 
-Adicionalmente, el Anexo V del Decreto 740/07 permite, para zonas de tipo
-habitacional, sustituir el LMP fijo por el nivel de ruido de fondo del recinto
-receptor más 7\,dB ($L_F + 7$\,dB) cuando esta condición resulte más restrictiva.
-Dado que el ruido de fondo adoptado para el dormitorio (Sección~\ref{sec:fondo_procedimiento})
-arroja $L_F + 7\text{dB} = 47{,}4$\,dBA, valor menos restrictivo que el LMP fijo de
-40\,dBA, se descartó esta alternativa y se mantuvo el límite fijo como criterio de
-diseño.
+Considerando la peor situación y la mas exigente de aislamiento se decide analizar solo la influencia de la Av. Del Libertador que presenta valores superiores al de la Av. Juramento. 
+Siendo que dicha esquina se clasifica dentro de una ASAE Tipo II, se tiene que el nivel máximo de inmisión de una fuente fija al interior es de tipo VII para un área habitable. Se exponen dichos resultados en la Tabla \ref{tab:niveles_ruido_libertador} de la cual se considera el peor caso y el mas exigente en cuanto aislamiento el del periodo nocturno, siendo de 35 dB. 
+
+\begin{table}[H]
+    \centering
+    \caption{Niveles ruido exterior e interior, con la atenuación requerida proveniente del peor caso de Av. Del Libertador.}
+    \label{tab:niveles_ruido_libertador}
+    
+    \begin{tabular}{lccc}
+    \hline
+    Período & $L_{1}$ exterior [dBA] & $L_{2}$ interior máx. [dBA] & Atenuación requerida [dB] \\
+    \hline
+    Diurno & 80 & 50 & 30 \\
+    Nocturno & 75 & 40 & 35 \\
+    \hline
+    \end{tabular}
+\end{table}
+
+
 
 \subsection{\label{sec:fondo_procedimiento}Caracterización del ruido de fondo interior}
 
-Para representar el ruido de fondo propio del dormitorio, ajeno al tránsito
-exterior, se adoptó la curva NC-30 recomendada por la norma IRAM~4044
-\cite{iram4044} para recintos de vivienda, definida en bandas de octava por la
-norma ANSI/ASA~S12.2 \cite{ansi_asa_s122}. Dado que el análisis del aislamiento se
-realiza en bandas de tercio de octava —resolución necesaria para identificar con
-precisión la caída de aislamiento en la frecuencia de resonancia del muro doble y
-en la frecuencia de coincidencia, que una banda de octava tiende a suavizar—, cada
-valor de octava se redistribuyó en sus tres tercios restando $10\log_{10}(3) \approx
-4{,}77$\,dB, bajo el supuesto de energía equidistribuida dentro de la octava. Los
-valores resultantes se ponderaron en A, ya que todo el análisis se expresa en esta
-escala por representar mejor la percepción auditiva humana. El nivel de ruido de
-fondo así obtenido totaliza 40\,dBA.
+Para representar el ruido de fondo propio del dormitorio, ajeno al tránsito exterior, se adoptó la curva NC-30 recomendada por la norma IRAM~4044\cite{iram4044} para recintos de vivienda, definida en bandas de octava por la norma ANSI/ASA~S12.2 \cite{ansi_asa_s122}. Dado que el análisis del aislamiento se realizará en bandas de tercio de octava —resolución necesaria para identificar con
+precisión la caída de aislamiento en la frecuencia de resonancia del muro doble y en la frecuencia de coincidencia, que una banda de octava tiende a suavizar—, cada valor de octava se redistribuyó en sus tres tercios restando $10\log_{10}(3) \approx
+4{,}77$\,dB, bajo el supuesto de energía equidistribuida dentro de la octava. Los valores resultantes se ponderaron en A, ya que todo el análisis se expresa en esta escala por representar mejor la percepción auditiva humana. El nivel de ruido de fondo así obtenido totaliza 40\,dBA y sus valores en tercios se muestran en la Tabla \ref{tab:nc30_tercios_A}
 
+\begin{table}[H]
+\centering
+\caption{Curva NC-30 en tercios de octava, ponderada en A}
+\label{tab:nc30_tercios_A}
+\footnotesize
+\begin{tabular}{lcccccccccccc}
+\toprule
+$f$ [Hz] & 50 & 63 & 80 & 100 & 125 & 160 & 200 & 250 & 315 & 400 & 500 \\
+\midrule
+NC-30 [dBA] & 22,0 & 26,0 & 29,7 & 24,1 & 27,1 & 29,8 & 25,3 & 27,6 & 29,6 & 25,4 & 27,0 \\
+\bottomrule
+\end{tabular}
+
+\vspace{4pt}
+
+\begin{tabular}{lcccccccccc}
+\toprule
+$f$ [Hz] & 630 & 800 & 1000 & 1250 & 1600 & 2000 & 2500 & 3150 & 4000 & 5000 \\
+\midrule
+NC-30 [dBA] & 28,3 & 26,4 & 27,2 & 27,8 & 25,2 & 25,4 & 25,5 & 24,4 & 24,2 & 23,7 \\
+\bottomrule
+\end{tabular}
+\end{table}
 \subsection{Caracterización del ruido exterior}
 
-El nivel de tránsito exterior $L_1(f)$ se caracterizó a partir de una medición
-propia realizada con un sonómetro Svantek~959 en la esquina de Av.~Forest y
-Av.~Maure, en bandas de tercio de octava, ponderación Z, durante 15~minutos en
-horario vespertino, desde un balcón semicerrado de un quinto piso. El nivel global
-medido (67,8\,dBA aproximadamente) se escaló uniformemente en todas las bandas
-mediante un offset constante hasta alcanzar el nivel objetivo de 75\,dBA
-correspondiente al período nocturno en Av.~del Libertador y Av.~Juramento según el
-Mapa de Ruido \cite{maparuido}, conservando así la forma espectral medida.
+Si bien la norma ISO~717-1 \cite{iso7171} define un espectro de referencia
+normalizado para tránsito vehicular urbano ($C_{tr}$, Sección~3.7), dicho espectro
+fue relevado hace varias décadas en un contexto geográfico distinto al de la
+Ciudad de Buenos Aires, por lo que su representatividad frente al tránsito
+vehicular actual de la ciudad no puede darse por sentada. Por este motivo, en
+lugar de adoptar directamente el espectro normativo, se relevó una medición
+propia de tránsito en una zona de características similares dentro de CABA, con
+el fin de contrastar ambas formas espectrales antes de decidir cuál emplear como
+base del diseño.
+
+El nivel de tránsito exterior $L_1(f)$ se caracterizó a partir de esta medición
+propia realizada con un sonómetro Svantek~959 en cercanía a la esquina de
+Av.~Forest y Maure, en bandas de tercio de octava, ponderación Z, durante
+15~minutos en horario vespertino, desde un balcón semicerrado de un quinto piso.
+El nivel global medido, 68\,dBA, se escaló uniformemente en todas las bandas
+mediante un offset de 7\,dB constante para alcanzar el nivel objetivo de
+75\,dBA correspondiente al período nocturno en Av.~del Libertador y Juramento
+según el Mapa de Ruido \cite{maparuido}, conservando así la forma espectral, que
+es la que resulta de utilidad para los análisis posteriores.
 
 No se aplicó corrección adicional por la altura de medición (un quinto piso, frente
-a los 4\,m normativos establecidos para las mediciones de la Ley~1540), ya que
+a los 4\,m normativos establecidos para las mediciones del mapa de ruido), ya que
 solo se utiliza la forma espectral del registro y no su nivel absoluto, y la
 propagación en altura de una fuente lineal excede el alcance de este trabajo.
 
-Como validación de la forma espectral adoptada, se comparó el espectro medido con
-el Espectro N.\textsuperscript{o}~2 de la norma ISO~717-1 (Sección~3.7), verificando
-una coincidencia razonable entre ambos. Esto respalda el uso del espectro medido
-por sobre un espectro genérico de norma, aunque cabe señalar que la vigencia de
-dicho espectro de referencia —definido a partir de mediciones de tránsito urbano de
-décadas anteriores— ha sido cuestionada en la bibliografía reciente para
-condiciones de tránsito actuales.
+\subsection{Diseño del tabique}
 
-\subsection{Diseño del paramento}
+Como caso real de estudio, se supone una habitación de 3\,m de largo, 3\,m de
+ancho y 2,6\,m de alto (volumen $V = 23{,}4$\,m$^3$). Dado que la esquina bajo estudio está expuesta
+al tránsito de dos arterias, se analiza únicamente la fachada orientada hacia Av.~del Libertador, por presentar el nivel de tránsito más elevado de las dos
+calles; la fachada orientada hacia Av.~Juramento, sometida a un nivel de
+tránsito menor y con idéntico diseño constructivo, cumplirá el aislamiento
+requerido por defecto. Como tiempo de reverberación interior se adoptó
+$T = 0{,}5$\,s, valor de referencia habitual para un dormitorio residencial de
+dimensiones reducidas.
 
 Siguiendo las recomendaciones de Savioli \cite{savioli1992}, se descartó el uso de
-ladrillo hueco cerámico por tratarse de un material sonoro (penalización $R_0 =
-5$\,dB, Ecuación~\ref{eq:savioli_completa}) cuyo comportamiento se aparta de la ley
-de masas y resulta más difícil de modelar con precisión. Se adoptó en su lugar un
-muro doble compuesto, de exterior a interior, por:
-
-\begin{itemize}
-  \item hoja exterior de ladrillo macizo cerámico, densidad 1\,800\,kg/m$^3$,
-  espesor 26\,cm;
-  \item cámara de aire de 5\,cm rellena con lana de vidrio, cuyos parámetros de
-  absorción se tomaron de la base de materiales de AFMG SoundFlow;
-  \item hoja interior de placa de yeso, densidad 900\,kg/m$^3$, espesor 2,5\,cm.
-\end{itemize}
+ladrillo hueco cerámico por tratarse de un material sonoro. Se adoptó en su lugar
+un muro doble compuesto, de exterior a interior, por una hoja exterior de
+ladrillo macizo cerámico, de densidad 1\,800\,kg/m$^3$ y 26\,cm de espesor, una
+cámara de aire de 6\,cm, y una hoja interior de placa
+de yeso, de densidad 1\,000\,kg/m$^3$ y 2,5\,cm de espesor. Las densidades
+adoptadas para ambos materiales coinciden con las utilizadas en la base de
+materiales de AFMG SoundFlow, de manera de partir de la misma materia prima en
+ambos métodos y que cualquier diferencia entre los resultados sea atribuible al
+modelo de cálculo empleado y no a los datos de entrada.
 
 % TODO: confirmar número de ejemplo del libro de Savioli utilizado como referencia
 % para la disposición constructiva de la hoja de ladrillo macizo.
 
-El espesor total resultante (33,5\,cm) cumple con la restricción de 35\,cm máximos
+El espesor total resultante (34,5\,cm) cumple con la restricción de 35\,cm máximos
 establecida en el caso de estudio. Con las masas superficiales de cada hoja se
 calculó la frecuencia de resonancia del sistema masa-aire-masa mediante la
 Ecuación~\ref{eq:f0}, y con ella se construyó la curva de aislamiento $R(f)$
 combinando el comportamiento de panel simple por debajo de $f_0$
-(Ecuación~\ref{eq:savioli_simple}) y la pendiente de 8\,dB/oct por encima, según lo
-descripto en la Sección de muro doble.
+(Ecuación~\ref{eq:savioli_simple}) y la pendiente de 8\,dB/oct por encima, según lo descripto en la Sección de muro doble mediante la Ecuación \ref{eq:savioli_doble}. En la Figura \ref{fig:corte_muro} se presenta el paramento utilizado.
+
+
+\input{Figures/tabique}
+
 
 \subsection{Consideraciones sobre aberturas}
 
-La consigna exige suponer una situación real, y todo dormitorio requiere al menos
-una abertura para iluminación y ventilación natural. Ni la Ley~1540, ni su decreto
-reglamentario, ni el Código de Edificación de la Ciudad establecen una orientación
-obligatoria para dichas aberturas. Se relevó el predio de la esquina bajo estudio
-mediante imágenes satelitales históricas, observando que las construcciones
-existentes en el lugar (con planta baja comercial y vivienda en el piso superior)
-carecen de ventanas hacia las avenidas, e incluso se identificó el tapiado de
-aberturas preexistentes hacia la calle en años recientes.
+Al considerar una situación real, todo dormitorio requiere al menos una abertura
+para iluminación y ventilación natural. Ni la Ley~1540, ni su decreto
+reglamentario, ni el Código de Edificación de la Ciudad establecen una
+orientación obligatoria para dichas aberturas.
+
+Mediante imágenes de Google Maps se pudo relevar una de las esquinas en cuestión
+(Figura~\ref{fig:esquina_fotos}), observando que las construcciones existentes
+en el lugar (con planta baja comercial y vivienda en el piso superior) han
+pasado de tener ventanas hacia las avenidas a tener dichas aberturas tapiadas,
+cambio adoptado en años recientes.
 
 En base a esta evidencia, se adoptó como supuesto de diseño que la ventana del
-dormitorio se orienta hacia un patio interno del edificio, no expuesto al tránsito
-vehicular. Esto simplifica el análisis a un paramento opaco único (el muro descripto
-en la sección anterior), evitando el tratamiento de un paramento mixto muro-ventana.
-Se descartó la alternativa de una ventana orientada hacia la avenida —que
-requeriría una carpintería de tipo DVH o triple vidriado laminado, de costo
-elevado, equiparable a las utilizadas en salas de control— por resultar
-económicamente injustificada frente a la opción de reorientar la abertura.
-
-\subsection{Verificación mediante software de simulación}
-
-A fin de que cualquier diferencia entre métodos sea atribuible al modelo de
-cálculo y no a los datos de entrada, se replicaron en AFMG SoundFlow las mismas
-propiedades físicas de cada hoja del muro (densidad y espesor) utilizadas en el
-cálculo por el método de Savioli. El nivel resultante en el receptor se obtuvo en
-ambos casos combinando el aislamiento $R(f)$ de cada método con la
-Ecuación~\ref{eq:L2}, y sumando energéticamente el ruido de fondo interior
-mediante la Ecuación~\ref{eq:L2total}, tal como se describe en la
-Sección~\ref{sec:resultados_y_analisis}.
+dormitorio se orienta hacia un patio interno del edificio, no expuesto al
+tránsito vehicular. Esto simplifica el análisis a un paramento único (el muro
+descripto en la sección anterior), evitando el tratamiento de un paramento
+mixto muro-ventana, que complejizaría la comparación entre los modelos de
+Savioli y la simulación en SoundFlow. Una abertura constituye, en cualquier
+diseño de aislamiento, el punto más débil del paramento: su índice de
+reducción sonora es sistemáticamente inferior al del muro que la rodea, por lo
+que termina dominando el promedio energético del conjunto y empeorando el
+aislamiento global, aun cuando ocupe una fracción reducida de la superficie
+total. Lograr que una ventana iguale el desempeño acústico de un muro macizo
+de este espesor requiere una carpintería especial —de tipo DVH o triple
+vidriado laminado, equiparable a las utilizadas en salas de control— de costo
+muy elevado. Se descartó por lo tanto la alternativa de una ventana orientada
+hacia la avenida, tanto por esta razón acústica como por la económica que se
+deriva de ella; de hecho, el propio registro fotográfico de la esquina
+evidencia que en la práctica se optó por tapiar las aberturas antes que
+sostener ese costo.

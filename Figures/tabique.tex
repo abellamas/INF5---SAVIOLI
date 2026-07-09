@@ -1,0 +1,55 @@
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1, every node/.style={font=\small}]
+  \def\s{0.02}    % 1 mm real = 0.02 cm dibujados
+  \def\H{3.2}     % alto del corte
+
+  \pgfmathsetmacro{\Wb}{260*\s}
+  \pgfmathsetmacro{\Wa}{60*\s}
+  \pgfmathsetmacro{\Wg}{12.5*\s}
+
+  \pgfmathsetmacro{\xa}{\Wb}
+  \pgfmathsetmacro{\xb}{\xa+\Wa}
+  \pgfmathsetmacro{\xc}{\xb+\Wg}
+  \pgfmathsetmacro{\xd}{\xc+\Wg}
+
+  % Capas
+  \fill[brown!55] (0,0) rectangle (\Wb,\H);
+  \fill[gray!8]   (\xa,0) rectangle (\xb,\H);
+  \fill[gray!35]  (\xb,0) rectangle (\xc,\H);
+  \fill[gray!35]  (\xc,0) rectangle (\xd,\H);
+  \draw (0,0) rectangle (\xd,\H);
+  \draw (\xa,0) -- (\xa,\H);
+  \draw (\xb,0) -- (\xb,\H);
+  \draw (\xc,0) -- (\xc,\H);
+
+  % Flechas de dirección exterior/interior (separadas del tabique)
+  \draw[-{Latex[length=2.5mm]}, thick] (-1.6,\H/2) -- (-0.5,\H/2) node[midway, above]{Exterior};
+  \draw[-{Latex[length=2.5mm]}, thick] (\xd+0.5,\H/2) -- (\xd+1.6,\H/2) node[midway, above]{Interior};
+
+  % --- Líneas de extensión (una sola vez, hasta la altura máxima) ---
+  \draw[thin] (0,\H)  -- (0,\H+3.2);
+  \draw[thin] (\xa,\H) -- (\xa,\H+1.0);
+  \draw[thin] (\xb,\H) -- (\xb,\H+1.9);
+  \draw[thin] (\xd,\H) -- (\xd,\H+3.2);
+
+  % --- Tier 1: Ladrillo macizo ---
+  \draw[<->] (0,\H+0.5) -- (\xa,\H+0.5)
+      node[midway, above, align=center, font=\footnotesize]{Ladrillo macizo,\\260\,mm};
+
+  % --- Tier 2: Cámara de aire ---
+  \draw[<->] (\xa,\H+1.4) -- (\xb,\H+1.4)
+      node[midway, above, align=center, font=\footnotesize]{Cámara de aire,\\60\,mm};
+
+  % --- Tier 3: Placa de yeso ---
+  \draw[<->] (\xb,\H+2.3) -- (\xd,\H+2.3)
+      node[midway, above, align=center, font=\footnotesize]{Placa de yeso  12,5\,mm (x2)};
+
+  % --- Tier 4: Espesor total ---
+  \draw[<->] (0,\H+3.2) -- (\xd,\H+3.2)
+      node[midway, above, align=center, font=\footnotesize]{Espesor total,\\345\,mm};
+
+\end{tikzpicture}
+\caption{Corte constructivo del paramento diseñado.}
+\label{fig:corte_muro}
+\end{figure}
