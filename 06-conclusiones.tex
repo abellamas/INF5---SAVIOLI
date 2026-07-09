@@ -1,31 +1,50 @@
-
-\section{\label{sec:conclusiones}Conclusiones} 
+\section{\label{sec:conclusiones}Conclusiones}
 %-----------------------
 
-%El modelo acústico computacional desarrollado en EASE 5 permitió aproximar el comportamiento del recinto, validando la mayoría de los valores de EDT y $T_{20}$  por banda de tercio de octava, dentro de los rangos de confianza de las mediciones reales. 
-%No obstante, se evidenciaron desvíos superiores a 1 JND en las bandas de baja frecuencia (menores a 250 Hz), lo cual se atribuye a las limitaciones intrínsecas de los métodos de acústica geométrica para resolver la ecuación de onda en dicho régimen. 
+El diseño del tabique compuesto por ladrillo macizo, cámara de aire y placa de
+yeso, partiendo de idénticas propiedades físicas de cada hoja en ambos métodos,
+puso en evidencia diferencias importantes entre el método de Savioli y la
+simulación en AFMG SoundFlow en cuanto a la forma de la curva $R(f)$, aunque no
+así en el resultado global de cumplimiento normativo. SoundFlow predijo valores
+de aislamiento sensiblemente superiores a los de Savioli en la mayor parte del
+espectro, por resolver la transmisión de cada capa de forma más detallada
+frente a la expresión empírica y simplificada que propone Savioli. Sin embargo,
+esta misma resolución más fina permitió a SoundFlow identificar dos caídas
+puntuales de aislamiento —en la resonancia masa-aire-masa del conjunto,
+próxima a los 50\,Hz, y en la frecuencia de coincidencia de la hoja de placa de
+yeso, entre 2\,500 y 3\,150\,Hz— que el método de Savioli no reproduce, dado
+que su formulación solo contempla un cambio de pendiente en $f_0$ y no modela
+explícitamente ninguno de estos dos fenómenos.
 
-En base a los resultados presentados no se puede asegurar que el modelo acústico computacional desarrollado en EASE 5 se haya ajustado correctamente al recinto real, esto se puede deber a múltiples motivos, dado que los valores de coeficientes de absorción y scattering son razonables y se encuentra justificados, se propone que sería necesario hacer una nueva medición del recinto con mayor precisión en cuanto a relación S/R y lineamientos de la norma para que se puedan hacer comparaciones válidas con lo obtenidos por los medios computacionales.
-A pesar de esto, también se considera que las diferencias generales dadas por debajo de los 250 Hz se pueden deber a limitaciones propias del método de simulación del módulo Aura del EASE 5, ya que al no estar operando bajo la teoría de ondas sino con método de trazado de partículas el rango inferior del espectro se encuentra más susceptible a las diferencias entre los modelos matemáticos correspondientes.
+A pesar de estas diferencias notorias en la curva de aislamiento, el nivel
+global obtenido en el receptor resultó prácticamente idéntico entre ambos
+métodos (40,1\,dBA en los dos casos). Esto se explica porque, en la mayoría de
+las bandas de tercio de octava, el nivel transmitido queda muy por debajo del
+piso de ruido de fondo adoptado (NC-30), de modo que el resultado final está
+gobernado por dicho piso de fondo y no por el detalle de la curva $R(f)$; las
+discrepancias entre métodos solo se vuelven relevantes en las bandas puntuales
+donde se manifiestan la resonancia y la coincidencia, y aun así su aporte al
+nivel global ponderado en A resulta menor. Esto sugiere que, para un tabique
+masivo correctamente dimensionado, el resultado de cumplimiento es
+relativamente insensible al método de cálculo empleado, aunque las diferencias
+sí resultan relevantes al momento de diagnosticar puntos débiles específicos
+del diseño.
 
-En el rango de frecuencias de 500 a 1600 Hz, las discrepancias encontradas se pueden corresponder a diferencias entre la fuente omnidireccional, idealizada, que se utilizó en la simulación frente al sistema de refuerzo sonoro real del recinto, cuyo modelo y comportamiento exacto se desconoce, así como a ruido de fondo que interfirió en la medición o desajustes remanentes en los coeficientes de absorción de las superficies.  
+En ambos casos el nivel global obtenido (40,1\,dBA) supera por apenas 0,1\,dB
+el límite máximo admisible de 40\,dBA que establece la Ley~1540 para el período
+nocturno, una diferencia que se encuentra dentro del margen de incertidumbre
+esperable de cualquiera de los dos métodos. El diseño propuesto debe
+considerarse, por lo tanto, una solución límite antes que una solución
+holgadamente conforme, y la coincidencia entre ambos métodos en este resultado
+—pese a partir de curvas de aislamiento tan distintas— no debería interpretarse
+como una validación definitiva, sino como una advertencia de que un margen de
+diseño tan ajustado exige mayor cuidado, por ejemplo incrementando levemente la
+masa del sistema o revisando el tratamiento de la cámara de aire para atenuar
+la resonancia en 50\,Hz.
 
-% Esto es una buena conclusión : 
-%Cabe destacar que en análisis posteriores se verá que esto se debe en parte a que algunas bandas de frecuencia presentan una diferencia muy grande entre lo simulado y lo medido, aunque en otras bandas, y considerando los errores asociados para cada muestra, los valores no se encuentran tan alejados como el promedio sino que hay una gran variación entre distintas bandas de frecuencias.
-
-%Reescribiendolo:
-También a partir del análisis de los valores globales y específicos por banda, se observa que hay una gran dispersión entre los valores de JND, como se mencionó anteriormente no se puede determinar que el recinto este correctamente modelado, sin embargo se observa que hay rangos del espectro que se encuentran muy bien representados respecto a las mediciones originales.
-
-A partir de la estrecha correspondencia observada entre las curvas de EDT y $T_{20}$ tanto medidas como simuladas, respectivamente, es posible considerar que el espacio presenta un elevado porcentaje de difusión interna y un decaimiento lineal de la energía.
-Sin embargo, a pesar de registrar un \textit{Strengh Factor} (G) mayor a 0 dB en toda el área de asientos, los parámetros de inteligibilidad de la palabra (STI y \%ALCons) demostraron un desempeño deficiente en la totalidad de las localidades evaluadas. 
-Esta condición crítica empeora hacia los asientos traseros, donde el sonido directo decae aproximadamente 10 dB y reduce drásticamente la relación señal-ruido.
-
-Dado que el recinto opera como un templo moderno destinado principalmente a la oratoria, los resultados indican que la sala no se encontraría correctamente acondicionada para su uso previsto. Se recomienda realizar un tratamiento acústico a la sala, principalmente agregando materiales absorbentes a la sala para atacar su mayor problema que son los largos tiempos de reverberación.
-
-%Por último, este estudio resalta la necesidad del análisis crítico de los datos de partida en proyectos de simulación.
-%Las inconsistencias metodológicas detectadas en el informe técnico original obligaron a realizar un relevamiento in situ complementario para subsanar la falta de información.
-%Esto permitió ajustar la geometría del modelo virtual mediante la inclusión del volumen del recibidor anexo y precisar la composición material del techo, mitigando las fuentes de incertidumbre y garantizando que la simulación final fuera rigurosa y verdaderamente representativa del espacio físico real. 
-
-
-%Version 2:
-Por último, este estudio resalta la importancia de dos consideraciones a tener en cuenta para las simulaciones acústicas, analizar críticamente los datos de partida y conocer las limitaciones del modelo de simulación. Las inconsistencias metodológicas detectadas en el informe técnico original obligaron a realizar un relevamiento \textit{in situ} complementario para resolver la falta de información inicial. Aunque la inclusión del volumen del recibidor y la precisión de los materiales del techo ayudaron a mejorar el modelo geométrico base, se encontraron diferencias que superan el criterio de JND. Esto se atribuye a los errores sistemáticos de las mediciones de campo y las dificultades de los modelos computacionales de simular las ondas para todo el rango auditivo.
+Finalmente, este trabajo evidencia el valor de contrastar un método de cálculo
+manual, rápido y conservador como el de Savioli, con una herramienta de
+simulación más detallada: si bien ambos métodos coincidieron en la conclusión
+global sobre el cumplimiento normativo, solo la simulación permitió identificar
+las frecuencias puntuales en las que el diseño presenta mayor riesgo, información
+que un cálculo simplificado por sí solo no habría revelado.

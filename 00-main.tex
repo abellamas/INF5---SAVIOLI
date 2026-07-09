@@ -125,22 +125,47 @@ Tomas Acevedo
 {\small \textit{Universidad Nacional de Tres de Febrero, Ingeniería de Sonido, Caseros, Buenos Aires, Argentina
 \\email: tomasdivididos@gmail.com}}
 \medskip
-}
+\\
+Emanuel Jalle
+\\
+\medskip
+{\small \textit{Universidad Nacional de Tres de Febrero, Ingeniería de Sonido, Caseros, Buenos Aires, Argentina
+\\email: emajalle@gmail.com}}}
 
 
 \begin{document}
 
 \maketitle
 
-----------------------------------------------------------------------------------------------------------
+\bigskip
+\centerline{\rule{\dimexpr\linewidth-2em}{0.4pt}}
 
-\renewcommand{\abstractname}{\vspace{-\baselineskip}} 
+\begin{abstract}\noindent
 
-\begin{abstract}  \noindent
+Se calcula el aislamiento acústico requerido para la fachada de un dormitorio
+ubicado en la esquina de Av.~Juramento y Av.~del Libertador (CABA), expuesta a
+ruido de tránsito vehicular, mediante el método de Savioli. Los resultados se
+contrastan con una simulación en AFMG SoundFlow, partiendo de idénticas
+propiedades físicas de los materiales en ambos casos. El nivel exterior se
+caracterizó a partir de una medición propia de tránsito, validada contra el
+Espectro $C_{tr}$ de la norma ISO~717-1, y el diseño se rigió por el criterio
+más exigente de la Ley~N.\textsuperscript{o}~1540 (período nocturno,
+40\,dBA). El tabique diseñado —ladrillo macizo, cámara de aire y placa de
+yeso, 34,5\,cm de espesor total— cumple con la restricción de 35\,cm del caso
+de estudio. Ambos métodos arrojaron curvas de aislamiento $R(f)$ muy
+distintas: SoundFlow reveló caídas puntuales por resonancia masa-aire-masa y
+por coincidencia en la placa de yeso que Savioli no reproduce. Pese a esto, el
+nivel global en el receptor coincidió en los dos métodos, 40,1\,dBA, apenas
+0,1\,dB por encima del límite normativo. El diseño resulta, en consecuencia,
+una solución límite, y la simulación permitió detectar debilidades puntuales
+que el cálculo manual no habría revelado.
 
 \end{abstract}
 
-\quad\rule{425pt}{0.4pt}
+
+\vspace{-0.4\baselineskip}
+\centerline{\rule{\dimexpr\linewidth-2em}{0.4pt}}
+
 
 % --- ENTORNO GLOBAL PARA ELIMINAR UNDERFULL HBOX ---
 \begin{sloppypar}
@@ -150,7 +175,7 @@ Tomas Acevedo
 \input{03-marco-teorico}
 \input{04-procedimiento}
 \input{05-resultados-y-analisis}
-%\input{06-conclusiones}
+\input{06-conclusiones}
 
 % --------------------------------
 %\input{08-referencias.tex}

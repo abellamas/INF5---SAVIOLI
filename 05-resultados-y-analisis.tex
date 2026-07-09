@@ -1,7 +1,18 @@
-
-\section{\label{sec:resultados_y_analisis}Resultados y Análisis} 
+\section{\label{sec:resultados_y_analisis}Resultados y Análisis}
 %---------------------------------------------------------------------------------------
 
+\subsection{Espectro de tránsito medido frente al Espectro Ctr}
+
+En la Figura~\ref{fig:L1_vs_Ctr} se superponen el espectro de tránsito medido en
+Av.~Forest y Maure, escalado a 75\,dBA, con el Espectro N.\textsuperscript{o}~2
+($C_{tr}$) de la norma ISO~717-1. Ambas curvas presentan una forma general
+comparable, con un máximo relativo en la zona de 800-1250\,Hz y una caída hacia
+los extremos del espectro. Esta coincidencia razonable, pese a la distancia
+temporal y geográfica entre ambos relevamientos —el espectro normativo fue
+obtenido hace varias décadas en un contexto geográfico distinto—, respalda el
+uso del espectro medido como base del diseño y aporta un primer indicio de que
+la forma espectral propuesta por la norma continúa siendo representativa del
+tránsito vehicular urbano actual.
 
 \begin{figure}[H]
 \centering
@@ -10,12 +21,75 @@
 \label{fig:L1_vs_Ctr}
 \end{figure}
 
+\subsection{Índice de reducción sonora: Savioli frente a SoundFlow}
+
+La Figura~\ref{fig:R_savioli_vs_soundflow} compara el índice de reducción sonora
+$R(f)$ obtenido mediante el método de Savioli y mediante la simulación en AFMG
+SoundFlow, partiendo de las mismas propiedades físicas de cada hoja del muro.
+En la mayor parte del espectro, SoundFlow predice valores de $R$ notablemente
+superiores a los de Savioli, ya que su modelo de cálculo resuelve la
+transmisión de cada capa de forma más detallada, mientras que Savioli aplica
+una expresión empírica simplificada pensada para dar una estimación
+conservadora y de rápida aplicación.
+
+Sin embargo, la curva de SoundFlow no es monótonamente creciente: presenta dos
+caídas puntuales que Savioli no reproduce. La primera se ubica en el extremo
+inferior del espectro analizado, en 50\,Hz, donde $R$ cae a 22,9\,dB frente a
+los 33,6\,dB de Savioli. Esta caída corresponde a la frecuencia de resonancia
+del sistema masa-aire-masa $f_0$ (Ecuación~\ref{eq:f0}), que para el tabique
+diseñado resulta $f_0 \approx 50{,}3$\,Hz —prácticamente en el borde inferior
+del rango de 50 a 5\,000\,Hz utilizado en este trabajo—. En esa frecuencia las
+dos hojas del muro vibran en oposición de fase acopladas por el resorte de
+aire, degradando fuertemente el aislamiento; el método de Savioli no reproduce
+este mínimo porque su formulación solo distingue el comportamiento antes y
+después de $f_0$ mediante un cambio de pendiente, sin modelar la caída
+resonante en el entorno inmediato de esa frecuencia.
+
+La segunda caída se observa en la zona de 2\,500 a 3\,150\,Hz, donde $R$
+desciende de 132,7\,dB (2\,000\,Hz) a 121,0\,dB (3\,150\,Hz) antes de volver a
+crecer hacia los 4\,000-5\,000\,Hz. A diferencia de la anterior, esta caída no
+se debe a la resonancia del conjunto sino a la \emph{frecuencia de
+coincidencia} (o frecuencia crítica) $f_c$ (Ecuación~\ref{eq:fc}) de la hoja de
+placa de yeso: al ser la hoja más delgada del sistema (12,5\,mm), su rigidez a
+la flexión es baja y su frecuencia de coincidencia queda desplazada hacia la
+zona de agudos del espectro de interés, a diferencia de la hoja de ladrillo
+macizo, mucho más gruesa y rígida, cuya frecuencia de coincidencia cae muy por
+debajo del rango analizado. Nuevamente, el método de Savioli no contempla este
+efecto de forma explícita, más allá de la recomendación general de mantener
+$f_c$ fuera del rango de interés o desacoplada entre ambas hojas.
+
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{Figures/R_savioli_vs_soundflow.png}
 \caption{Índice de reducción sonora $R(f)$ obtenido por el método de Savioli y por simulación en AFMG SoundFlow.}
 \label{fig:R_savioli_vs_soundflow}
 \end{figure}
+
+\subsection{Nivel en el receptor y verificación del cumplimiento}
+
+Las Figuras~\ref{fig:L2_savioli_global} y~\ref{fig:L2_soundflow_global}
+muestran el nivel resultante en el receptor, sumado energéticamente con el
+ruido de fondo (Ecuación~\ref{eq:L2total}), para el método de Savioli y para la
+simulación en SoundFlow respectivamente. En ambos casos, el nivel por banda se
+mantiene prácticamente indistinguible del piso de ruido de fondo NC-30 en la
+mayor parte del espectro, ya que el aislamiento provisto por el tabique diseñado
+reduce el nivel transmitido muy por debajo de dicho piso: las marcadas
+diferencias observadas en $R(f)$ entre ambos métodos (Figura~\ref{fig:R_savioli_vs_soundflow})
+resultan, en consecuencia, poco relevantes para el resultado final en la
+mayoría de las bandas.
+
+La excepción es la banda de 50\,Hz, donde la caída de aislamiento de SoundFlow
+por resonancia masa-aire-masa sí produce una diferencia apreciable respecto de
+Savioli (26,1\,dBA frente a 22,6\,dBA). Aun así, al tratarse de una única banda
+—fuertemente atenuada además por la ponderación A— su incidencia sobre el
+nivel global resulta marginal: ambos métodos arrojan un nivel global
+prácticamente idéntico, 40,1\,dBA, superando por apenas 0,1\,dB el límite
+máximo admisible de 40\,dBA establecido por la Ley~1540 para el período
+nocturno. Esto indica que, para un tabique masivo bien diseñado como el
+propuesto, el resultado global de cumplimiento depende más del piso de ruido
+de fondo adoptado que del modelo de cálculo empleado para el aislamiento,
+salvo en las frecuencias puntuales donde se manifiestan fenómenos de resonancia
+o de coincidencia.
 
 \begin{figure}[H]
 \centering
