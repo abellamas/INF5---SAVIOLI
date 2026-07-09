@@ -18,22 +18,16 @@ insonoridad característica de los materiales:
 \begin{equation}
   R(f) = 20\log_{10}\!\left(\frac{M \cdot \pi f}{\rho_0 \, c}\right) - 12 - R_0 
   \,\text{[dB]}
-  \label{eq:savioli_completa}
+  \label{eq:savioli_simple}
 \end{equation}
 
 donde $M$ [kg/m$^2$] es la densidad superficial del muro, $f$ [Hz] la frecuencia bajo 
 análisis, $\rho_0 = 1{,}18$\,kg/m$^3$ la densidad del aire, $c = 343$\,m/s la 
 velocidad del sonido en el aire, y $R_0$ una penalización adicional que vale $5$\,dB 
-para materiales sonoros o no amortiguados como son los ladrillos cerámicos huecos, bloques de cemento u hormigón. Mientras que vale $0$\,dB para materiales no sonoros o amortiguados como son los ladrillos macizos de todos los tipos.
+para materiales sonoros o no amortiguados como son los ladrillos cerámicos huecos, bloques de cemento u hormigón.
 
-Sustituyendo los valores de $\pi$, $\rho_0$ y $c$, la expresión se simplifica a:
+Mientras que vale $0$\,dB para materiales no sonoros o amortiguados como son los ladrillos macizos de todos los tipos. 
 
-\begin{equation}
-  R(f) = 20\log_{10}(M \cdot f) - 54{,}2 - R_0 \,\text{[dB]}
-  \label{eq:savioli_simple}
-\end{equation}
-
-El aislamiento crece 6\,dB por duplicación de frecuencia o de espesor.
 \subsection{Muro doble con cámara de aire}
 
 Los muros dobles separados por una cámara de aire de espesor $d$ [m] se comportan 
@@ -45,19 +39,17 @@ masa-aire-masa $f_0$ se estima como \cite{savioli1992}:
   \label{eq:f0}
 \end{equation}
 
-donde $m_1$ y $m_2$ [kg/m$^2$] son las densidades superficiales de cada hoja. Por 
-debajo de $f_0$ el sistema se comporta como un muro simple de masa total $m_1 + m_2$. 
-Por encima de $f_0$, Savioli establece un crecimiento de 8\,dB por octava, valor que 
-según el autor se adecua mejor al comportamiento real que el valor teórico de 
-18\,dB/oct. Para obtener la curva completa de $R(f)$, se calcula el aislamiento en 
-$f_0$ con la Ecuación~\ref{eq:savioli_simple} tratando el conjunto como muro simple 
-de masa $m_1 + m_2$ (material no sonoro), y se interpola logarítmicamente hacia las 
-frecuencias superiores con la pendiente indicada.
+donde $m_1$ y $m_2$ [kg/m$^2$] son las densidades superficiales de cada hoja.
 
-Se recomienda rellenar la cámara de aire con material poroso absorbente, como lana 
-de vidrio o lana de roca, para atenuar las ondas estacionarias internas que debilitan 
-el aislamiento global, aunque el método de Savioli no contabiliza explícitamente este 
-aporte adicional.
+Por debajo de $f_0$ el sistema se comporta como un muro simple de masa total $m_1 + m_2$. Por encima de $f_0$, Savioli establece un crecimiento de 8\,dB por octava, valor que  según el autor se adecua mejor al comportamiento real que el valor teórico de  18\,dB/oct. Para obtener la curva completa de $R(f)$ en este caso se obtiene el valor de $R(f_0)$ con la Ecuación \ref{eq:savioli_simple} y luego se calcula el aislamiento con la Ecuación~\ref{eq:savioli_doble}, en donde se interpola logarítmicamente hacia las frecuencias superiores con la pendiente de 8 dB / octava.
+
+
+\begin{equation}
+  R(f) = R(f_0) + 8\log_2\!\left(\frac{f}{f_0}\right), \quad f > f_0
+  \label{eq:savioli_doble}
+\end{equation}
+
+En cuanto a la cámara de aire, se recomienda rellenar con material poroso absorbente, como lana de vidrio o lana de roca, para atenuar las ondas estacionarias internas que debilitan  el aislamiento global, aunque el método de Savioli no contabiliza explícitamente este aporte adicional.
 
 \subsection{Frecuencia de coincidencia}
 
@@ -99,7 +91,7 @@ absorción equivalente del dormitorio, calculada mediante la fórmula de Sabine
 siendo $V$ [m$^3$] el volumen del dormitorio y $T(f)$ [s] el tiempo de reverberación 
 por banda. 
 
-\subsection{Ruido de fondo del recinto receptor}
+\subsection{Ruido resultante en el recinto receptor}
 
 El nivel resultante en el dormitorio no puede ser inferior al ruido de fondo propio 
 del recinto, generado por fuentes no relacionadas con el tránsito exterior. Para 
