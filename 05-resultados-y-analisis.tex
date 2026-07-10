@@ -3,13 +3,16 @@
 
 \subsection{Espectro de tránsito medido frente al Ctr}
 
-La Figura~\ref{fig:L1_vs_Ctr} superpone el espectro de tránsito medido, escalado
-a 75\,dBA, con el Espectro N.\textsuperscript{o}~2 ($C_{tr}$) de la norma
-ISO~717-1. Ambas curvas presentan una forma comparable, con su máximo en torno a
-800--1250\,Hz, lo que respalda el uso del espectro medido como base del diseño y
-aporta un indicio de que la forma normativa sigue siendo representativa del
-tránsito vehicular urbano actual, pese a la distancia temporal y geográfica
-entre ambos relevamientos.
+En la Figura~\ref{fig:L1_vs_Ctr} se superponen el espectro de tránsito medido en
+Av.~Forest y Maure, escalado a 75\,dBA (con el motivo de representar los niveles de Av. del Libertador y Juramento), con el Espectro N.\textsuperscript{o}~2
+($C_{tr}$) de la norma ISO~717-1. Ambas curvas presentan una forma general
+comparable, con un máximo relativo en la zona de 800-1250\,Hz y una caída hacia
+los extremos del espectro. Esta coincidencia razonable, pese a la distancia
+temporal y geográfica entre ambos relevamientos —el espectro normativo fue
+obtenido hace varias décadas en un contexto geográfico distinto—, respalda el
+uso del espectro medido como base del diseño y aporta un primer indicio de que
+la forma espectral propuesta por la norma continúa siendo representativa del
+tránsito vehicular urbano actual.
 
 \begin{figure}[H]
 \centering
@@ -20,13 +23,17 @@ entre ambos relevamientos.
 
 \subsection{Índice de reducción sonora ponderado}
 
-A partir de la curva $R(f)$ de cada método se determinaron el índice ponderado
-$R_w$ (ISO~717-1) y la clasificación STC (ASTM~E413). Para Savioli se aplicó el
-procedimiento de ajuste de la curva de referencia sobre los valores calculados;
-para SoundFlow se tomaron los valores reportados por el software. Los resultados
-se resumen en la Tabla~\ref{tab:rw_stc}.
+La Figura~\ref{fig:R_savioli_vs_soundflow} compara el índice de reducción sonora
+$R(f)$ obtenido mediante el método de Savioli y mediante la simulación en AFMG
+SoundFlow, partiendo de las mismas propiedades físicas de cada hoja del muro.
+En la mayor parte del espectro, SoundFlow predice valores de $R$ notablemente
+superiores a los de Savioli, ya que su modelo de cálculo resuelve la
+transmisión de cada capa de forma más detallada, mientras que Savioli aplica
+una expresión empírica simplificada pensada para dar una estimación
+conservadora y de rápida aplicación. Los valores precisos de cada banda se exponen en el Anexo \ref{Appendix:A} en la Tabla \ref{tab:R_savioli_soundflow}.
 
-\begin{table}[H]
+
+\begin{figure}[H]
 \centering
 \caption{Índice ponderado $R_w$ y clasificación STC obtenidos por cada método.}
 \label{tab:rw_stc}
@@ -49,23 +56,21 @@ alcanzado supera con amplitud la atenuación requerida por el escenario (35\,dB 
 el período nocturno), lo que anticipa que el nivel transmitido quedará muy por
 debajo del ruido de fondo propio del recinto.
 
-\subsection{Nivel en el receptor y cumplimiento}
+Se puede notar que la curva de SoundFlow no es monótonamente creciente, ya que presenta dos caídas puntuales que Savioli no reproduce. La primera se ubica en el extremo inferior del espectro analizado, en 50\,Hz, donde $R$ cae a 22,9\,dB frente a los 33,6\,dB de Savioli. Esta caída corresponde a la frecuencia de resonancia del sistema masa-aire-masa $f_0$ (Ecuación~\ref{eq:f0}), que para el tabique diseñado resulta $f_0 \approx 50{,}3$\,Hz —prácticamente en el borde inferior del rango de 50 a 5\,000\,Hz, por lo cual es de utilidad para este trabajo—. El método de Savioli no reproduce este mínimo porque su formulación solo distingue el comportamiento antes y después de $f_0$ mediante un cambio de pendiente, que en esta situación no se logra ver, sin modelar la caída resonante en el entorno inmediato de esa frecuencia. 
 
-Las Figuras~\ref{fig:L2_savioli_global} y~\ref{fig:L2_soundflow_global} muestran
-el nivel resultante en el receptor ($L_2$ sumado energéticamente con el ruido de
-fondo, Ecuación~\ref{eq:L2total}) por banda de tercio de octava. En ambos métodos
-el nivel se mantiene prácticamente sobre el piso de ruido de fondo NC-30 en casi
-todo el espectro, ya que el tabique reduce el ruido de tránsito muy por debajo de
-dicho piso.
+La segunda caída en la simulación se observa en la zona de 2\,500 a 3\,150\,Hz, donde $R$ desciende de 132,7\,dB (2\,000\,Hz) a 121,0\,dB (3\,150\,Hz) antes de volver a crecer hacia los 4\,000-5\,000\,Hz. A diferencia de la anterior, esta caída no se debe a la resonancia del conjunto sino a la frecuencia crítica del panel de yeso, que a través de la Ecuación~\ref{eq:fc} se puede estimar en 2900 Hz al ser la hoja más delgada del sistema, su rigidez a
+la flexión es baja y su frecuencia de coincidencia queda desplazada hacia la
+zona de media alta frecuencia en el espectro de interés\footnote{E = 3 GPa, $\rho$ = 1000 Kg/m\textsuperscript{3}, t = 12,5 mm,  $\mu$ = 0,24}. A diferencia del ladrillo macizo, que es un panel mucho más grueso y rígido, cuya frecuencia de coincidencia cae en 82 Hz aproximadamente\footnote{E = 16 GPa, $\rho$ = 1800 Kg/m\textsuperscript{3}, t = 260 mm,  $\mu$ = 0,15}. Nuevamente, el método de Savioli no contempla este efecto de forma explícita, más allá de la recomendación general de mantener $f_c$ fuera del rango de interés o que ambas hojas no tengan la misma frecuencia de coincidencia, aunque en el caso de dos placas de yeso de 12,5 mm estas consideraciónes se pueden llevar con mas libertad ya que en dichas frecuencias el aislamiento es mucho mayor.
 
-El nivel global resulta 40,1\,dBA en ambos casos. Este valor refleja
-esencialmente el propio ruido de fondo del recinto (NC-30 $=$ 40\,dBA), al que el
-tránsito ya atenuado por el tabique aporta apenas 0,1\,dB. En consecuencia, el
-excedente de 0,1\,dB respecto del límite de 40\,dBA que fija la Ley~1540 para el
-período nocturno no proviene de una deficiencia del tabique ---que aísla
-holgadamente--- sino del piso de ruido de fondo adoptado, que por sí solo iguala
-el límite normativo. El tabique cumple así su función esencial: impedir que el
-ruido de tránsito exterior empeore la condición de fondo del recinto.
+
+\subsection{Nivel en el receptor y verificación del cumplimiento}
+
+Las Figuras~\ref{fig:L2_savioli_global} y~\ref{fig:L2_soundflow_global}
+muestran el nivel resultante en el receptor, sumado energéticamente con el
+ruido de fondo (Ecuación~\ref{eq:L2total}), para el método de Savioli y para la
+simulación en SoundFlow respectivamente. 
+
+
 
 \begin{figure}[H]
 \centering
@@ -80,3 +85,15 @@ ruido de tránsito exterior empeore la condición de fondo del recinto.
 \caption{Nivel $L_2$ + ruido de fondo por banda (simulación SoundFlow), con nivel global y límite máximo de 40\,dBA.}
 \label{fig:L2_soundflow_global}
 \end{figure}
+
+En ambos casos el nivel por banda se mantiene por debajo de 40\,dBA y
+prácticamente sobre el piso de ruido de fondo NC-30, ya que el tabique reduce el
+ruido transmitido muy por debajo de dicho piso; por eso las diferencias en
+$R(f)$ entre ambos métodos resultan
+poco relevantes para el resultado final de nivel en el receptor $L_2$, pero si muy marcadas al analizar las curvas de $R(f)$ en la Figura~\ref{fig:R_savioli_vs_soundflow}. La única excepción es la banda de
+50\,Hz, donde la caída de aislamiento de SoundFlow por resonancia
+masa-aire-masa produce una diferencia apreciable (26,1\,dBA frente a
+22,6\,dBA); aun así, al ser una sola banda y estar muy atenuada por la
+ponderación A, su incidencia sobre el global es marginal.
+
+Ambos métodos arrojan un nivel global en el receptor prácticamente idéntico, 40,1\,dBA, que supera por apenas 0,1\,dB el límite de 40\,dBA de la Ley~1540 para el período nocturno. Este valor refleja esencialmente el ruido de fondo del propio recinto: la curva NC-30 ya suma 40\,dBA por sí sola, y el tránsito atenuado queda por debajo de ese piso en casi todas las bandas, de modo que el total apenas lo supera. Las diferencias entre Savioli y SoundFlow, que solo afectan al ruido transmitido, quedan por ello enmascaradas por el piso de fondo.

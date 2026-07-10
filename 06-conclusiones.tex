@@ -12,18 +12,43 @@ representan una cota superior optimista frente a la estimación más realista de
 Savioli. En ambos casos la clasificación obtenida supera con amplitud la
 atenuación que exige el escenario.
 
-El nivel global en el receptor resultó idéntico en ambos métodos (40,1\,dBA),
-porque no está determinado por el ruido transmitido sino por el propio piso de
-ruido de fondo del recinto: la curva NC-30 ya suma 40\,dBA por sí sola, y el
-tránsito atenuado por el tabique aporta apenas 0,1\,dB. Por la misma razón, ese
-excedente de 0,1\,dB sobre el límite de 40\,dBA de la Ley~1540 no es atribuible al
-tabique ---que aísla de sobra--- sino al piso de ruido de fondo adoptado, que por
-sí solo iguala el límite; incrementar la masa del muro no reduciría el resultado
-global.
+Por otro lado, y en sentido inverso, el mayor detalle del modelo de SoundFlow sí
+permitió ver dos caídas puntuales de aislamiento que el método de
+Savioli no modela: la resonancia masa-aire-masa del conjunto, próxima a los
+50\,Hz, y la frecuencia de coincidencia de la hoja de placa de yeso en 2900 Hz aproximadamente. El método de Savioli solo contempla un cambio de pendiente
+en $f_0$ para separar el comportamiento de panel simple del de panel doble, sin
+modelar la caída resonante en el entorno inmediato de esa frecuencia, y no
+incluye ningún tratamiento explícito de la frecuencia de coincidencia más allá
+de la recomendación general de mantenerla fuera del rango de interés. Savioli
+es, entonces, conservador en el nivel general de aislamiento pero ignora estos
+dos fenómenos puntuales en la curva predecida, mientras que SoundFlow es optimista en el nivel general pero más fiel en la forma espectral.
 
-En conjunto, el trabajo muestra el valor de contrastar un método de cálculo
-manual y conservador como el de Savioli con una herramienta de simulación
-detallada: la coincidencia de ambos en un aislamiento holgadamente suficiente
-refuerza la confianza en el diseño, y confirma que el método de Savioli resulta
-una herramienta adecuada y del lado de la seguridad para el diseño normativo del
-aislamiento de fachadas.
+A pesar de estas diferencias notorias en la curva de aislamiento, el nivel
+global obtenido en el receptor resultó prácticamente idéntico entre ambos
+métodos (40,1\,dBA en los dos casos). Esto se debe a que dicho nivel global no
+está determinado por el ruido transmitido desde el exterior, sino por el propio
+piso de ruido de fondo del recinto: la curva NC-30 adoptada ya suma 40\,dBA por
+sí sola, y el ruido de tránsito, una vez atenuado por el tabique, queda muy por
+debajo de ese piso en prácticamente todas las bandas. La coincidencia entre ambos métodos no refleja entonces una equivalencia entre ellos, sino simplemente que el nivel transmitido —que es donde se manifiestan las diferencias entre Savioli y SoundFlow— resulta tan bajo frente al ruido de fondo del recinto que su influencia sobre el resultado global es despreciable.
+
+Como consecuencia directa de lo anterior, el excedente de 0,1\,dB respecto del
+límite de 40\,dBA que fija la Ley~1540 para el período nocturno no es atribuible
+a una deficiencia del tabique: por más que se incrementara la masa del muro o se
+mejorara el tratamiento de la cámara de aire, el nivel global no bajaría de los
+40\,dBA que aporta el propio ruido de fondo NC-30 asumido para el recinto. En
+rigor, el tabique diseñado provee un aislamiento holgadamente suficiente frente
+al tránsito exterior, y el resultado queda condicionado por el piso de ruido de
+fondo adoptado, que por sí solo iguala el límite normativo.
+
+Finalmente, este trabajo evidencia el valor de contrastar un método de cálculo
+manual, conservador y validado empíricamente contra condiciones reales de obra,
+como el de Savioli, con una herramienta de simulación que resuelve la física de
+cada capa con mayor detalle pero bajo condiciones idealizadas. Ambos métodos
+coincidieron en la conclusión global sobre el cumplimiento normativo, pero cada
+uno aporta información que el otro no provee: Savioli da una estimación
+conservadora y realista del nivel general de aislamiento esperable en obra,
+mientras que SoundFlow permite identificar las frecuencias puntuales —resonancia
+y coincidencia— en las que el diseño presenta mayor riesgo, algo que un cálculo
+simplificado por sí solo no habría revelado. Ninguno de los dos métodos, usado
+de forma aislada, hubiese dado una imagen completa del comportamiento del
+tabique diseñado.
