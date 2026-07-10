@@ -32,8 +32,20 @@ transmisión de cada capa de forma más detallada, mientras que Savioli aplica
 una expresión empírica simplificada pensada para dar una estimación
 conservadora y de rápida aplicación. Los valores precisos de cada banda se exponen en el Anexo \ref{Appendix:A} en la Tabla \ref{tab:R_savioli_soundflow}.
 
-
 \begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{Figures/R_savioli_vs_soundflow.png}
+\caption{Índice de reducción sonora $R(f)$ obtenido por el método de Savioli y por simulación en AFMG SoundFlow.}
+\label{fig:R_savioli_vs_soundflow}
+\end{figure}
+
+A partir de la curva $R(f)$ de cada método se determinaron el índice ponderado
+$R_w$ (ISO~717-1) y la clasificación STC (ASTM~E413), resumidos en la
+Tabla~\ref{tab:rw_stc}. Para Savioli se aplicó el procedimiento de ajuste de la
+curva de referencia sobre los valores calculados; para SoundFlow se tomaron los
+reportados por el software.
+
+\begin{table}[H]
 \centering
 \caption{Índice ponderado $R_w$ y clasificación STC obtenidos por cada método.}
 \label{tab:rw_stc}
