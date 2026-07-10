@@ -1,23 +1,16 @@
 \section{\label{sec:conclusiones}Conclusiones}
 %-----------------------
 
-El diseño del tabique compuesto por ladrillo macizo, cámara de aire y placa de
-yeso, partiendo de idénticas propiedades físicas de cada hoja en ambos métodos,
-puso en evidencia diferencias importantes entre el método de Savioli y la
-simulación en AFMG SoundFlow en cuanto a la forma de la curva $R(f)$, aunque no
-así en el resultado global de cumplimiento normativo. SoundFlow predijo valores
-de aislamiento sensiblemente superiores a los de Savioli en la mayor parte del
-espectro. Esta diferencia no debe leerse como que SoundFlow sea sencillamente
-``más preciso'': el software resuelve la transmisión de cada capa de forma
-detallada, pero no contempla la transmisión por flancos ni los defectos
-constructivos propios del montaje en obra (juntas imperfectas, puentes
-acústicos, mano de obra), factores que en la práctica degradan el aislamiento
-real de cualquier tabique. El método de Savioli, en cambio, al tratarse de una
-expresión empírica ajustada contra mediciones de campo, incorpora implícitamente
-ese tipo de pérdidas mediante su subestimación sistemática del aislamiento. En
-consecuencia, SoundFlow sobreestima el aislamiento real alcanzable en obra en
-mayor medida que Savioli, y sus valores deben interpretarse como una cota
-superior optimista antes que como una predicción del comportamiento in situ.
+El diseño del tabique, calculado a partir de idénticas propiedades físicas en
+ambos métodos, arrojó índices ponderados muy próximos entre sí: $R_w = 63$\,dB
+(STC~63) por el método de Savioli y $R_w = 66$\,dB (STC~64) por la simulación en
+AFMG SoundFlow. La diferencia de apenas 3\,dB resulta consistente con que
+SoundFlow no contemple la transmisión por flancos ni los defectos constructivos
+del montaje en obra ---pérdidas que la expresión empírica de Savioli incorpora de
+manera implícita mediante su carácter conservador---, por lo que sus valores
+representan una cota superior optimista frente a la estimación más realista de
+Savioli. En ambos casos la clasificación obtenida supera con amplitud la
+atenuación que exige el escenario.
 
 Por otro lado, y en sentido inverso, el mayor detalle del modelo de SoundFlow sí
 permitió ver dos caídas puntuales de aislamiento que el método de

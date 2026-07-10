@@ -1,7 +1,7 @@
 \section{\label{sec:resultados_y_analisis}Resultados y Análisis}
 %---------------------------------------------------------------------------------------
 
-\subsection{Espectro de tránsito medido frente al Espectro Ctr}
+\subsection{Espectro de tránsito medido frente al Ctr}
 
 En la Figura~\ref{fig:L1_vs_Ctr} se superponen el espectro de tránsito medido en
 Av.~Forest y Maure, escalado a 75\,dBA (con el motivo de representar los niveles de Av. del Libertador y Juramento), con el Espectro N.\textsuperscript{o}~2
@@ -21,7 +21,7 @@ tránsito vehicular urbano actual.
 \label{fig:L1_vs_Ctr}
 \end{figure}
 
-\subsection{Índice de reducción sonora: Savioli frente a SoundFlow}
+\subsection{Índice de reducción sonora ponderado}
 
 La Figura~\ref{fig:R_savioli_vs_soundflow} compara el índice de reducción sonora
 $R(f)$ obtenido mediante el método de Savioli y mediante la simulación en AFMG
@@ -35,10 +35,26 @@ conservadora y de rápida aplicación. Los valores precisos de cada banda se exp
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\textwidth]{Figures/R_savioli_vs_soundflow.png}
-\caption{Índice de reducción sonora $R(f)$ obtenido por el método de Savioli y por simulación en AFMG SoundFlow.}
-\label{fig:R_savioli_vs_soundflow}
-\end{figure}
+\caption{Índice ponderado $R_w$ y clasificación STC obtenidos por cada método.}
+\label{tab:rw_stc}
+\begin{tabular}{lcc}
+\toprule
+Método & $R_w$ [dB] & STC \\
+\midrule
+Savioli   & 63 & 63 \\
+SoundFlow & 66 & 64 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Ambos métodos arrojan valores muy próximos, con una diferencia de apenas 3\,dB
+en $R_w$. La leve superioridad de SoundFlow resulta consistente con que su modelo
+no contempla la transmisión por flancos ni los defectos constructivos del montaje
+en obra, pérdidas que la expresión empírica de Savioli incorpora de manera
+implícita a través de su carácter conservador. En ambos casos el aislamiento
+alcanzado supera con amplitud la atenuación requerida por el escenario (35\,dB en
+el período nocturno), lo que anticipa que el nivel transmitido quedará muy por
+debajo del ruido de fondo propio del recinto.
 
 Se puede notar que la curva de SoundFlow no es monótonamente creciente, ya que presenta dos caídas puntuales que Savioli no reproduce. La primera se ubica en el extremo inferior del espectro analizado, en 50\,Hz, donde $R$ cae a 22,9\,dB frente a los 33,6\,dB de Savioli. Esta caída corresponde a la frecuencia de resonancia del sistema masa-aire-masa $f_0$ (Ecuación~\ref{eq:f0}), que para el tabique diseñado resulta $f_0 \approx 50{,}3$\,Hz —prácticamente en el borde inferior del rango de 50 a 5\,000\,Hz, por lo cual es de utilidad para este trabajo—. El método de Savioli no reproduce este mínimo porque su formulación solo distingue el comportamiento antes y después de $f_0$ mediante un cambio de pendiente, que en esta situación no se logra ver, sin modelar la caída resonante en el entorno inmediato de esa frecuencia. 
 
